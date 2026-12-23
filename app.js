@@ -399,6 +399,15 @@ function renderLabsView() {
       tier: "Tier 3",
       files: [{ name: "lab4_powerbi_gl_transactions.csv", path: "labs/lab4_powerbi_gl_transactions.csv" }],
       task: "Load into Power BI Desktop (or Excel Power Query). Split into Fact_GL and Dim_COA, write DAX measures for Total Revenue, Gross Margin %, and Net Profit across QuickBooks, Sage, Odoo, and SAP sources."
+    },
+    {
+      title: "Lab 5: Bank & Mobile Money Reconciliation (Bank Statement vs. GL Cash Book)",
+      tier: "Tier 1",
+      files: [
+        { name: "lab5_bank_statement.csv", path: "labs/lab5_bank_statement.csv" },
+        { name: "lab5_gl_cashbook.csv", path: "labs/lab5_gl_cashbook.csv" }
+      ],
+      task: "Match Bank Statement lines against GL Cash Book using XLOOKUP/COUNTIF. Identify: (1) Deposit in Transit ($6,500), (2) Unpresented Check #405 ($2,400), (3) Unrecorded Bank Fee ($150), (4) Direct Customer EFT ($2,800), and (5) Duplicate Bank Charge ($45) to dispute with the bank."
     }
   ];
 

@@ -94,15 +94,28 @@ window.CURRICULUM = [
             `
           },
           {
-            heading: "Bank Reconciliation Standard Workflow",
+            heading: "Bank Reconciliation Standard Workflow & Worked Example",
             html: `
               <ol>
                 <li>Start with <strong>Bank Statement Ending Balance</strong> and <strong>GL Cash Book Ending Balance</strong>.</li>
-                <li>Add <strong>Deposits in Transit</strong> (recorded in GL, not yet cleared bank) to Bank Balance.</li>
+                <li>Add <strong>Deposits in Transit</strong> (recorded in GL, not yet cleared bank—including M-Pesa/card settlement lags) to Bank Balance.</li>
                 <li>Subtract <strong>Outstanding Checks / Unpresented Payments</strong> from Bank Balance.</li>
-                <li>Adjust GL Balance for <strong>Bank Charges, Interest, Direct Debits, &amp; Dishonored Checks</strong>.</li>
+                <li>Adjust GL Balance for <strong>Bank Charges, Interest, Direct Debits, &amp; Dishonored/Bounced Checks</strong>.</li>
                 <li><strong>Golden Rule:</strong> Adjusted Bank Balance MUST equal Adjusted GL Balance to the exact cent.</li>
               </ol>
+              <table class="data-table">
+                <thead><tr><th>Bank Side</th><th>Amount ($)</th><th>GL Cash Book Side</th><th>Amount ($)</th></tr></thead>
+                <tbody>
+                  <tr><td>Bank Statement Ending Balance</td><td>48,200</td><td>GL Cash Book Ending Balance</td><td>51,150</td></tr>
+                  <tr><td>(+) Deposits in Transit (Nov 30)</td><td>6,500</td><td>(-) Unrecorded Bank Charges</td><td>(150)</td></tr>
+                  <tr><td>(-) Unpresented Checks (#401, #405)</td><td>(2,400)</td><td>(+) Customer Direct EFT Receipt</td><td>2,800</td></tr>
+                  <tr><td></td><td></td><td>(-) Dishonored Customer Check (NSF)</td><td>(1,500)</td></tr>
+                  <tr><td><strong>Adjusted Bank Balance</strong></td><td><strong>52,300</strong></td><td><strong>Adjusted GL Balance</strong></td><td><strong>52,300</strong></td></tr>
+                </tbody>
+              </table>
+              <p><strong>Automate Matching in Excel:</strong> Combine Date + Amount or Reference Number as a key, then use <code>XLOOKUP</code> or <code>COUNTIF</code> to spot unmatched lines and duplicate bank fees in seconds:</p>
+              <div class="formula-box"><code>=IF(COUNTIF(Bank!$D$2:$D$500, GL!D2)=0, "UNMATCHED IN BANK", "MATCHED")</code></div>
+              <div class="formula-box"><code>=IF(COUNTIFS($B$2:$B$500, B2, $C$2:$C$500, C2)&gt;1, "POSSIBLE DUPLICATE", "OK")</code></div>
             `
           }
         ]

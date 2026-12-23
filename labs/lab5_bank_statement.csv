@@ -1,0 +1,8 @@
+Bank_Date,Reference,Description,Debit_Outflow,Credit_Inflow,Running_Balance
+2026-11-01,OB-001,Opening Balance,0.00,0.00,45000.00
+2026-11-05,DEP-101,Customer Payment - Apex,0.00,5200.00,50200.00
+2026-11-10,CHK-401,Rent Payment,3500.00,0.00,46700.00
+2026-11-15,FEE-01,Monthly Account Maintenance Fee,150.00,0.00,46550.00
+2026-11-18,FEE-02,Wire Transfer Fee,45.00,0.00,46505.00
+2026-11-18,FEE-02,Wire Transfer Fee (Duplicate!),45.00,0.00,46460.00
+2026-11-28,EFT-992,Direct Customer EFT - Nairobi Tech,0.00,2800.00,49260.00

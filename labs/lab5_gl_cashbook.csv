@@ -1,0 +1,7 @@
+GL_Date,Reference,Description,Debit_Inflow,Credit_Outflow,GL_Balance
+2026-11-01,OB-001,Opening Balance,0.00,0.00,45000.00
+2026-11-05,DEP-101,Customer Payment - Apex,5200.00,0.00,50200.00
+2026-11-10,CHK-401,Rent Payment,0.00,3500.00,46700.00
+2026-11-18,FEE-02,Wire Transfer Fee,0.00,45.00,46655.00
+2026-11-29,CHK-405,Supplier Payment - Unpresented,0.00,2400.00,44255.00
+2026-11-30,DEP-109,M-Pesa / Cash Deposit in Transit,6500.00,0.00,50755.00
