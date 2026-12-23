@@ -1,0 +1,5 @@
+Grant_Code,Line_Item,Approved_Budget_USD,Actual_Spend_Mo1_to_6,Months_Elapsed,Total_Grant_Months,Allowable_2CFR200
+GR-USAID-01,Program Salaries,120000,65000,6,12,Yes
+GR-USAID-01,Field Travel & Per Diem,30000,14000,6,12,Yes
+GR-USAID-01,Entertainment & Alcohol,5000,1200,6,12,No - Unallowable
+GR-USAID-01,Indirect Cost Recovery (10%),15000,7900,6,12,Yes

@@ -1,0 +1,6 @@
+Vendor_ID,Vendor_Name,Invoice_No,Invoice_Date,Amount_USD,Status
+" V-101 ",Apex Supplies Ltd,INV-8801,2026-11-05,4250.00,Pending
+V-102,Nairobi Tech Hub,INV-8802,2026-11-07,1800.00,Pending
+"V-103  ",Global Freight Co,INV-8803,2026-11-10,9500.00,Pending
+V-104,Unknown New Vendor,INV-8804,2026-11-12,620.00,Pending
+V-101,Apex Supplies Ltd,INV-8805,2026-11-15,3100.00,Pending

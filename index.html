@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinCraft Academy — Modern Accountant & Financial Intelligence Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN / REGISTER SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-badge">FINCRAFT ACADEMY</div>
+      <h1>The Modern Accountant &amp; Financial Intelligence Course</h1>
+      <p class="auth-subtitle">
+        Self-paced, interactive handbook &amp; testing portal. Master Excel, Two-System Inventory Reconciliations (Sage vs. SAP), Power BI, QuickBooks/Sage/Odoo/SAP Implementation, Grants, US vs. Kenyan Tax, &amp; Office Politics—all through <strong>The Money Lens</strong>.
+      </p>
+
+      <div class="auth-tabs">
+        <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+        <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuth(event)">
+        <div class="form-group">
+          <label for="auth-username">Username or Email</label>
+          <input type="text" id="auth-username" placeholder="e.g., sally.waihura" required />
+        </div>
+        <div class="form-group" id="fullname-group" style="display:none;">
+          <label for="auth-fullname">Full Name</label>
+          <input type="text" id="auth-fullname" placeholder="e.g., Sally Waihura" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" placeholder="Enter password" required />
+        </div>
+        <div id="auth-error" class="auth-error"></div>
+        <button type="submit" class="btn btn-primary btn-full" id="auth-submit-btn">Log In to My Classes</button>
+      </form>
+
+      <div class="auth-footer">
+        <small>Progress, quiz scores, and notes are saved locally in your browser. You can export/import your progress anytime.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN PORTAL APP -->
+  <div id="app-shell" class="app-shell" style="display:none;">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">FINCRAFT ACADEMY</div>
+        <div class="user-pill">
+          <span id="user-display-name">Learner</span>
+          <button class="btn-link" onclick="logout()">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="overall-progress-box">
+        <div class="progress-label">
+          <span>Overall Mastery</span>
+          <span id="overall-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div id="overall-bar" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')">
+          <span>📊</span> Dashboard &amp; Roadmap
+        </button>
+        <button class="nav-item" data-view="handbook" onclick="navigate('handbook')">
+          <span>📘</span> Interactive Handbook
+        </button>
+        <button class="nav-item" data-view="tests" onclick="navigate('tests')">
+          <span>📝</span> Planned Tests &amp; Exams
+        </button>
+        <button class="nav-item" data-view="labs" onclick="navigate('labs')">
+          <span>🧪</span> Practice Labs (CSV/Excel)
+        </button>
+        <button class="nav-item" data-view="sources" onclick="navigate('sources')">
+          <span>🔗</span> Verifiable Sources &amp; Courses
+        </button>
+      </nav>
+
+      <div class="sidebar-tiers" id="sidebar-tiers">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-secondary btn-sm btn-full" onclick="exportProgress()">Export Progress (JSON)</button>
+        <label class="btn btn-outline btn-sm btn-full import-label">
+          Import Progress
+          <input type="file" accept=".json" onchange="importProgress(event)" style="display:none;" />
+        </label>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      <header class="topbar">
+        <h2 id="view-title">Dashboard &amp; Learning Roadmap</h2>
+        <div class="topbar-actions">
+          <input type="text" id="global-search" class="search-input" placeholder="Search handbook (e.g., GRNI, VLOOKUP, eTIMS, DAX)..." oninput="handleSearch(this.value)" />
+        </div>
+      </header>
+
+      <div id="content-area" class="content-area">
+        <!-- Dynamic views rendered here -->
+      </div>
+    </main>
+  </div>
+
+  <script src="data/curriculum.js"></script>
+  <script src="data/tests.js"></script>
+  <script src="data/sources.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
